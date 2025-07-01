@@ -1,0 +1,23 @@
+{
+  "name": "file-type-cjs-wrap",
+  "version": "0.0.1",
+  "description": "Helper package to use file-type in CommonJS project (particularly nextjs/jest)",
+  "main": "dist/index.js",
+  "files": "dist/*",
+  "scripts": {
+    "build": "rm -r dist &2>/dev/null && esbuild --bundle --platform=node --outfile=dist/index.js src/index.ts && npx tsc --declaration --emitDeclarationOnly --allowJs --outDir dist src/index.ts",
+    "test": "npm run build && ./test.cjs && ./test.mjs"
+  },
+  "keywords": [],
+  "author": "Anssi Siren",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "file-type": "~21.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.8",
+    "esbuild": "=0.25.5",
+    "typescript": "5.8.3"
+  }
+}
